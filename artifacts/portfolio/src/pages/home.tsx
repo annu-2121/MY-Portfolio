@@ -1,7 +1,7 @@
 import { useListFeaturedProjects, getListFeaturedProjectsQueryKey } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Terminal, Cpu } from "lucide-react";
+import { ArrowRight, Code2, Terminal, Cpu } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
