@@ -2,6 +2,7 @@ import { useListProjects, getListProjectsQueryKey } from "@workspace/api-client-
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Code2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Link } from "wouter";
 
 export default function Projects() {
   const { data: projects, isLoading } = useListProjects({
@@ -43,63 +44,66 @@ export default function Projects() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="flex flex-col h-full rounded-xl border border-border bg-card hover:border-primary/50 transition-colors overflow-hidden group"
             >
-              <div className="aspect-video w-full overflow-hidden bg-muted relative border-b border-border">
-                {project.imageUrl ? (
-                  <img 
-                    src={project.imageUrl} 
-                    alt={project.title}
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-secondary">
-                    <Code2 className="h-10 w-10 text-muted-foreground/30" />
+              <Link href={`/projects/${project.id}`}>
+                <span className="flex flex-col h-full rounded-xl border border-border bg-card hover:border-primary/50 transition-colors overflow-hidden group cursor-pointer">
+                  <div className="aspect-video w-full overflow-hidden bg-muted relative border-b border-border">
+                    {project.imageUrl ? (
+                      <img 
+                        src={project.imageUrl} 
+                        alt={project.title}
+                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-secondary">
+                        <Code2 className="h-10 w-10 text-muted-foreground/30" />
+                      </div>
+                    )}
+                    <div className="absolute top-3 right-3 flex gap-2" onClick={e => e.stopPropagation()}>
+                      {project.githubUrl && (
+                        <a 
+                          href={project.githubUrl} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
+                        >
+                          <Github className="h-4 w-4" />
+                        </a>
+                      )}
+                      {project.demoUrl && (
+                        <a 
+                          href={project.demoUrl} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                )}
-                <div className="absolute top-3 right-3 flex gap-2">
-                  {project.githubUrl && (
-                    <a 
-                      href={project.githubUrl} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
-                    >
-                      <Github className="h-4 w-4" />
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a 
-                      href={project.demoUrl} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="text-xl font-bold">{project.title}</h3>
-                  {project.featured && (
-                    <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded-sm bg-primary/20 text-primary border border-primary/30">
-                      Featured
-                    </span>
-                  )}
-                </div>
-                <p className="text-muted-foreground text-sm mb-6 flex-1">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.techStack.map(tech => (
-                    <span key={tech} className="px-2 py-1 text-xs font-mono rounded-md bg-secondary text-secondary-foreground border border-border/50">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      {project.featured && (
+                        <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded-sm bg-primary/20 text-primary border border-primary/30">
+                          Featured
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-6 flex-1 line-clamp-3">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-auto">
+                      {project.techStack.map(tech => (
+                        <span key={tech} className="px-2 py-1 text-xs font-mono rounded-md bg-secondary text-secondary-foreground border border-border/50">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </span>
+              </Link>
             </motion.div>
           ))
         ) : (
