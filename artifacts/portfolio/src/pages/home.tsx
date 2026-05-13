@@ -31,7 +31,7 @@ export default function Home() {
             </div>
             
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-              I build <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">digital experiences</span> that matter.
+              I build <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">digital products</span> that matter.
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -43,11 +43,6 @@ export default function Home() {
                 <span className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-12 px-8 rounded-md w-full sm:w-auto cursor-pointer group">
                   View My Work
                   <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-              <Link href="/contact">
-                <span className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-12 px-8 rounded-md w-full sm:w-auto cursor-pointer">
-                  Get in Touch
                 </span>
               </Link>
             </div>

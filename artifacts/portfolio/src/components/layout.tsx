@@ -57,7 +57,6 @@ export function Layout({ children }: { children: ReactNode }) {
               <NavLink href="/">Home</NavLink>
               <NavLink href="/projects">Projects</NavLink>
               <NavLink href="/skills">Skills</NavLink>
-              <NavLink href="/contact">Contact</NavLink>
             </nav>
 
             <div className="flex items-center gap-4">
