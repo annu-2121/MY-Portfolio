@@ -30,13 +30,26 @@ export default function Home() {
               Available for new opportunities
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-              I build <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">digital products</span> that matter.
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">Annu Rajawat</span>
             </h1>
+
+            <h2 className="text-2xl md:text-3xl font-semibold text-muted-foreground mb-6">
+              I build <span className="text-foreground">digital products</span> that matter.
+            </h2>
             
-            <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              Senior design engineer specializing in React, TypeScript, and crafting interfaces that feel alive.
+            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+              A passionate full-stack developer who loves crafting clean, purposeful software — from robust backends to interfaces that feel alive. I speak Hindi and English, and I build things that work.
             </p>
+
+            {/* Skills / Interests quick-view */}
+            <div className="flex flex-wrap justify-center gap-2 mb-10 max-w-2xl mx-auto">
+              {["React", "TypeScript", "Node.js", "PostgreSQL", "UI/UX Design", "Open Source"].map((tag) => (
+                <span key={tag} className="px-3 py-1 text-sm font-mono rounded-md bg-primary/10 border border-primary/20 text-primary">
+                  {tag}
+                </span>
+              ))}
+            </div>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/projects">
