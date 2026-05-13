@@ -1,7 +1,7 @@
 import { useListFeaturedProjects, getListFeaturedProjectsQueryKey } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Code2, Terminal, Cpu } from "lucide-react";
+import { ArrowRight, Terminal, Cpu } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
@@ -99,33 +99,6 @@ export default function Home() {
                 >
                   <Link href={`/projects/${project.id}`}>
                     <span className="group relative flex flex-col rounded-xl overflow-hidden border border-border bg-card hover:border-primary/50 transition-colors cursor-pointer">
-                      <div className="aspect-video w-full overflow-hidden bg-muted relative">
-                        {project.imageUrl ? (
-                          <img 
-                            src={project.imageUrl} 
-                            alt={project.title}
-                            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-secondary">
-                            <Code2 className="h-12 w-12 text-muted-foreground/50" />
-                          </div>
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                          <div className="flex gap-3" onClick={e => e.stopPropagation()}>
-                            {project.demoUrl && (
-                              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-primary/90 transition-colors">
-                                Live Demo
-                              </a>
-                            )}
-                            {project.githubUrl && (
-                              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="px-4 py-2 bg-background text-foreground border border-border text-sm font-medium rounded hover:bg-accent transition-colors">
-                                Source
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
                       <div className="p-6">
                         <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
                         <p className="text-muted-foreground mb-4 line-clamp-2">{project.description}</p>

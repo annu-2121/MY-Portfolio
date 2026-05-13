@@ -1,6 +1,6 @@
 import { useListProjects, getListProjectsQueryKey } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Code2 } from "lucide-react";
+import { Code2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
 
@@ -47,41 +47,6 @@ export default function Projects() {
             >
               <Link href={`/projects/${project.id}`}>
                 <span className="flex flex-col h-full rounded-xl border border-border bg-card hover:border-primary/50 transition-colors overflow-hidden group cursor-pointer">
-                  <div className="aspect-video w-full overflow-hidden bg-muted relative border-b border-border">
-                    {project.imageUrl ? (
-                      <img 
-                        src={project.imageUrl} 
-                        alt={project.title}
-                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-secondary">
-                        <Code2 className="h-10 w-10 text-muted-foreground/30" />
-                      </div>
-                    )}
-                    <div className="absolute top-3 right-3 flex gap-2" onClick={e => e.stopPropagation()}>
-                      {project.githubUrl && (
-                        <a 
-                          href={project.githubUrl} 
-                          target="_blank" 
-                          rel="noreferrer"
-                          className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
-                        >
-                          <Github className="h-4 w-4" />
-                        </a>
-                      )}
-                      {project.demoUrl && (
-                        <a 
-                          href={project.demoUrl} 
-                          target="_blank" 
-                          rel="noreferrer"
-                          className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:text-primary transition-colors hover:bg-background"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-start justify-between mb-2">
                       <h3 className="text-xl font-bold group-hover:text-primary transition-colors">{project.title}</h3>

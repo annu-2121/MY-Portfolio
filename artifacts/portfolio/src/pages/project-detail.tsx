@@ -1,7 +1,7 @@
 import { useGetProject, getGetProjectQueryKey } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, Github, ExternalLink, Code2, Calendar } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProjectDetail() {
@@ -86,51 +86,6 @@ export default function ProjectDetail() {
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">{project.title}</h1>
 
-        {/* Action links */}
-        <div className="flex flex-wrap gap-3">
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Live Demo
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:border-primary/40 hover:bg-accent transition-colors"
-            >
-              <Github className="h-4 w-4" />
-              View Source
-            </a>
-          )}
-        </div>
-      </motion.div>
-
-      {/* Cover image */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.1 }}
-        className="aspect-video w-full rounded-xl overflow-hidden border border-border bg-secondary mb-12"
-      >
-        {project.imageUrl ? (
-          <img
-            src={project.imageUrl}
-            alt={project.title}
-            className="object-cover w-full h-full"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <Code2 className="h-16 w-16 text-muted-foreground/20" />
-          </div>
-        )}
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
